@@ -35,6 +35,35 @@ async function saveSettings(settings) {
 }
 
 /* ------------------------------------------------------------------ */
+/*  Logging                                                            */
+/* ------------------------------------------------------------------ */
+
+const MAX_LOG_ENTRIES = 500;
+
+async function addLog(message) {
+  const ts = new Date().toISOString();
+  const entry = `[${ts}] ${message}`;
+  try {
+    const data = await browser.storage.local.get("extensionLog");
+    const log = Array.isArray(data.extensionLog) ? data.extensionLog : [];
+    log.push(entry);
+    if (log.length > MAX_LOG_ENTRIES) log.splice(0, log.length - MAX_LOG_ENTRIES);
+    await browser.storage.local.set({ extensionLog: log });
+  } catch {
+    // ignore storage errors
+  }
+}
+
+async function clearLog() {
+  await browser.storage.local.set({ extensionLog: [] });
+}
+
+async function getLog() {
+  const data = await browser.storage.local.get("extensionLog");
+  return Array.isArray(data.extensionLog) ? data.extensionLog : [];
+}
+
+/* ------------------------------------------------------------------ */
 /*  Utility helpers                                                    */
 /* ------------------------------------------------------------------ */
 
@@ -171,9 +200,10 @@ function parseTocPage(doc, origin, courseId) {
  *
  * Download links on Brightspace take several forms:
  *  1. /d2l/le/content/{orgUnit}/topics/files/download/{topicId}/DirectFileTopicDownload
- *  2. A data-location attribute on the PDF viewer element
- *  3. An <a> with href containing /content/.../viewContent/.../View that itself
- *     is a direct download (Content-Disposition: attachment)
+ *  2. A data-download-url attribute on an element
+ *  3. An OnLoad(...) JavaScript call containing orgUnitId and topicId
+ *  4. An <a> or <iframe> pointing directly to a file with a known extension
+ *  5. A viewContent URL that itself serves the file
  */
 function extractDownloadLink(doc, origin, courseId) {
   // Pattern 1: explicit download anchor
@@ -201,6 +231,27 @@ function extractDownloadLink(doc, origin, courseId) {
       const topicId = m[2];
       return `${origin}/d2l/le/content/${orgUnit}/topics/files/download/${topicId}/DirectFileTopicDownload`;
     }
+    // Match: topicId parameter in various Brightspace JS calls
+    const m2 = text.match(/['"](\/d2l\/le\/content\/\d+\/topics\/files\/download\/\d+\/DirectFileTopicDownload)['"]/);
+    if (m2) return `${origin}${m2[1]}`;
+  }
+
+  // Pattern 4: direct file link (anchor or iframe pointing to a known file extension)
+  const fileExtRe = /\.(pdf|pptx?|docx?|xlsx?|zip|rar|7z|txt|csv|py|r|m|ipynb|jpe?g|png|gif|mp4|mp3)(\?.*)?$/i;
+  const allLinks = doc.querySelectorAll("a[href], iframe[src]");
+  for (const el of allLinks) {
+    const href = el.getAttribute("href") || el.getAttribute("src");
+    if (href && fileExtRe.test(href.split("?")[0])) {
+      return href.startsWith("http") ? href : `${origin}${href}`;
+    }
+  }
+
+  // Pattern 5: viewContent redirect — some Brightspace pages wrap the file in
+  // a viewer; the canonical download link is on the page as a query-string param
+  for (const s of scripts) {
+    const text = s.textContent;
+    const m3 = text.match(/['"](\/content\/[^'"]+\.(?:pdf|pptx?|docx?|xlsx?|zip|rar|7z|txt|csv|py|r|m|ipynb|jpe?g|png|gif|mp4|mp3))['"]/i);
+    if (m3) return `${origin}${m3[1]}`;
   }
 
   return null;
@@ -233,6 +284,7 @@ async function crawlCourse(tabUrl) {
   const courseId = extractCourseId(tabUrl);
   if (!courseId) throw new Error("Could not determine course ID from URL");
 
+  await clearLog();
   const tocUrl = `${origin}/d2l/le/content/${courseId}/Home`;
 
   // Step 1: Fetch and parse the Table of Contents
@@ -245,6 +297,7 @@ async function crawlCourse(tabUrl) {
   let visited = new Set();
   let totalTopics = 0;
   let processedTopics = 0;
+  let resolvedFiles = 0;
 
   // Count total topics
   function countTopics(nodes) {
@@ -254,6 +307,7 @@ async function crawlCourse(tabUrl) {
     }
   }
   countTopics(tree);
+  addLog(`Found ${tree.length} top-level module(s), ${totalTopics} topic(s) to scan.`);
 
   async function resolveNode(node, depth) {
     if (depth > settings.maxDepth) return;
@@ -274,12 +328,17 @@ async function crawlCourse(tabUrl) {
         if (dlLink) {
           node.downloadUrl = dlLink;
           node.type = "file";
+          resolvedFiles++;
+          addLog(`Resolved download link for: ${node.name}`);
           // Try to get a better filename
           const fname = extractFileName(doc);
           if (fname) node.fileName = fname;
+        } else {
+          addLog(`No download link found for: ${node.name} (${node.url})`);
         }
       } catch (err) {
         node.error = err.message;
+        addLog(`Error scanning ${node.name}: ${err.message}`);
       }
     }
 
@@ -294,7 +353,7 @@ async function crawlCourse(tabUrl) {
     await resolveNode(moduleNode, 0);
   }
 
-  sendProgress("Crawl complete.");
+  sendProgress(`Crawl complete. Resolved ${resolvedFiles}/${totalTopics} download link(s).`);
   return tree;
 }
 
@@ -338,6 +397,7 @@ async function downloadFiles(files) {
 /* ------------------------------------------------------------------ */
 
 function sendProgress(message) {
+  addLog(message);
   browser.runtime.sendMessage({ type: "progress", message }).catch(() => {});
 }
 
@@ -365,6 +425,14 @@ browser.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
     case "saveSettings":
       saveSettings(msg.settings).then(() => sendResponse({ success: true }));
+      return true;
+
+    case "getLogs":
+      getLog().then(log => sendResponse({ log }));
+      return true;
+
+    case "clearLogs":
+      clearLog().then(() => sendResponse({ success: true }));
       return true;
 
     default:

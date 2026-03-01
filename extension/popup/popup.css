@@ -252,6 +252,11 @@ body {
   color: #006fbf;
 }
 
+.tree-label.unresolved-label {
+  color: #888;
+  font-style: italic;
+}
+
 .tree-label.error-label {
   color: #c00;
   font-style: italic;
@@ -289,6 +294,25 @@ body {
   border: 1px solid #c4c4c4;
   border-radius: 4px;
   font-size: 13px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Log container                                                      */
+/* ------------------------------------------------------------------ */
+
+.log-container {
+  max-height: 350px;
+  overflow-y: auto;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 8px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
 }
 
 /* ------------------------------------------------------------------ */
