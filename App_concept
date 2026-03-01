@@ -1,0 +1,155 @@
+
+
+I want to build a browser extension that automates collecting downloadable files from a Brightspace course.
+
+## Context
+
+- The user is already logged into Brightspace in their browser.
+    
+- Authentication must rely on the existing browser session (cookies).
+    
+- No login automation is required.
+    
+- The extension should only work on Brightspace course pages.
+    
+
+You may choose the most appropriate environment and architecture (e.g., Firefox WebExtension, Manifest version, JavaScript vs TypeScript, etc.). Select whatever is technically most suitable and explain your reasoning.
+
+I will provide HTML samples of:
+
+- The main course page
+    
+- Subpages (weeks, modules, lecture pages)
+    
+- Pages that contain downloadable files
+
+Use those samples to implement accurate DOM parsing logic.
+
+The home course site is at https://brightspace.wur.nl/d2l/home/329328
+From here the extension has to move to https://brightspace.wur.nl/d2l/le/content/329328/Home, here it can go to all the sub websites. 
+An file side looks like  https://brightspace.wur.nl/d2l/le/content/329328/viewContent/1611221/View
+ The code of the sites is provided in the corresponding files in the repo
+---
+
+## Functional Requirements
+
+### 1️⃣ Crawling & File Collection
+
+- The extension must recursively traverse all subpages of a Brightspace course.
+    
+- It must collect all files that have a direct download link.
+    
+- A “direct download link” means a link that directly triggers a file download (e.g., .pdf, .pptx, .zip, etc.), not embedded viewers or external links.
+    
+- The crawler must:
+    
+    - Follow internal course links
+        
+    - Avoid leaving the Brightspace domain
+        
+    - Avoid infinite loops
+        
+    - Handle nested structures (weeks → lectures → files)
+        
+
+---
+
+### 2️⃣ UI Requirements
+
+When the extension icon is clicked **while on a Brightspace course page**, a popup should appear.
+
+The popup must:
+
+- Display a tree structure representing:
+    
+    - Course
+        
+        - Week / Module
+            
+            - Subpage
+                
+                - Files
+                    
+- Each file must have a checkbox.
+    
+- Each folder/node should allow selecting/deselecting all children.
+    
+- The tree should be collapsible/expandable.
+    
+
+ Also there should be a good settings menu that lets the user adjust a lot about the extension. 
+---
+
+### 3️⃣ Download Behavior
+
+- Only selected files should be downloaded.
+    
+- Files should be downloaded to the browser’s standard download folder.
+    
+- Use the official browser downloads API.
+    
+- The extension must not open visible tabs during crawling.
+    
+- Downloads should respect a configurable delay (see below).
+    
+
+---
+
+### 4️⃣ Rate Limiting / Delay Control
+
+The popup must include a **Settings section** where the user can:
+
+- Set a delay between requests (in milliseconds or seconds).
+    
+- The delay should apply:
+    
+    - Between page fetches
+        
+    - Between downloads
+        
+
+This is to avoid Brightspace rate limiting.
+
+Store this setting using browser storage APIs.
+
+---
+
+### 5️⃣ Technical Constraints
+
+- The extension must:
+    
+    - Use content scripts and/or background scripts appropriately.
+        
+    - Avoid opening visible tabs for crawling.
+        
+    - Use fetch with credentials included where necessary.
+        
+    - Respect same-origin policies.
+        
+- Include:
+    
+    - Proper `manifest.json`
+        
+    - Clear file structure
+        
+    - Modular code
+        
+    - Comments explaining important parts
+        
+- Implement:
+    
+    - Basic error handling
+        
+    - Duplicate URL prevention
+        
+    - Safe recursion
+        
+    - Graceful failure if a page fails
+        
+
+---
+
+
+Please write clean, production-style code and explain architectural decisions briefly.
+
+---
