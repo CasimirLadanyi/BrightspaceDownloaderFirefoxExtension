@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Brightspace Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <h1>Brightspace Downloader</h1>
+  </div>
+
+  <!-- Status / Not-on-Brightspace warning -->
+  <div id="notBrightspace" class="notice hidden">
+    <p>⚠️ Navigate to a Brightspace course page to use this extension.</p>
+  </div>
+
+  <!-- Main content area (shown when on a Brightspace page) -->
+  <div id="mainContent" class="hidden">
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="files">Files</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </div>
+
+    <!-- Files tab -->
+    <div id="tab-files" class="tab-content active">
+      <div class="toolbar">
+        <button id="btnCrawl" class="btn btn-primary">🔍 Scan Course</button>
+        <button id="btnSelectAll" class="btn" disabled>Select All</button>
+        <button id="btnDeselectAll" class="btn" disabled>Deselect All</button>
+        <button id="btnDownload" class="btn btn-success" disabled>⬇️ Download Selected</button>
+      </div>
+
+      <div id="progressBar" class="hidden">
+        <div class="progress-text" id="progressText">Scanning…</div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div id="treeContainer" class="tree-container">
+        <p class="placeholder">Click <strong>Scan Course</strong> to discover files.</p>
+      </div>
+    </div>
+
+    <!-- Settings tab -->
+    <div id="tab-settings" class="tab-content">
+      <div class="settings-group">
+        <label for="requestDelay">
+          Delay between page requests (ms)
+          <input type="number" id="requestDelay" min="0" max="10000" step="100" value="500">
+        </label>
+      </div>
+
+      <div class="settings-group">
+        <label for="downloadDelay">
+          Delay between downloads (ms)
+          <input type="number" id="downloadDelay" min="0" max="10000" step="100" value="300">
+        </label>
+      </div>
+
+      <div class="settings-group">
+        <label for="maxDepth">
+          Maximum crawl depth
+          <input type="number" id="maxDepth" min="1" max="50" value="10">
+        </label>
+      </div>
+
+      <div class="settings-group">
+        <label for="fileTypes">
+          File extensions to detect (comma-separated)
+          <input type="text" id="fileTypes" value="">
+        </label>
+        <small>Loaded from saved settings or defaults.</small>
+      </div>
+
+      <div class="settings-group">
+        <button id="btnSaveSettings" class="btn btn-primary">Save Settings</button>
+        <button id="btnResetSettings" class="btn">Reset to Defaults</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
