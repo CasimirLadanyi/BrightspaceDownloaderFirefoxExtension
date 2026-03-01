@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<!--
+Copyright 2012 Mozilla Foundation
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Adobe CMap resources are covered by their own copyright but the same license:
+
+    Copyright 1990-2015 Adobe Systems Incorporated.
+
+See https://github.com/adobe-type-tools/cmap-resources
+-->
+<html dir="ltr" mozdisallowselectionprint="" style="--viewer-container-height: 1164px; --progressBar-percent: 100%; --scale-factor: 1.2916666666666667;"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="google" content="notranslate">
+    <title>PDF.js viewer</title>
+
+    <link rel="stylesheet" href="viewer_data/viewer.css">
+
+<!-- This snippet is used in production (included from viewer.html) -->
+<link rel="resource" type="application/l10n" href="https://brightspace.wur.nl/d2l/common/assets/pdfjs-d2l-dist/web/locale/locale.properties">
+<script src="viewer_data/pdf.viewer.js"></script>
+
+  
+        <style type="text/css">
+            #mainContainer {    min-width: 200px;}
+            @media all and (max-width: 600px) {    html[dir='ltr'] .innerCenter {        right: -8%;    }}
+            @media all and (max-width: 600px) {    html[dir='rtl'] .innerCenter {        left: -8%;    }}
+            @media all and (max-width: 465px) {    html[dir='ltr'] .innerCenter {        right: 14%;    }}
+            @media all and (max-width: 465px) {    html[dir='rtl'] .innerCenter {        left: 14%;    }}
+            @media all and (max-width: 369px) {    html[dir='ltr'] .innerCenter {        right: 18%;    }}
+            @media all and (max-width: 369px) {    html[dir='rtl'] .innerCenter {        left: 18%;    }}
+            @media all and (max-width: 369px) {    html[dir='ltr'] #previous {        position: absolute;    }    html[dir='ltr'] #next {        position: absolute;    }}
+            @media all and (max-width: 369px) {    html[dir='rtl'] #previous {        position: absolute;    }    html[dir='rtl'] #next {        position: absolute;    }}
+            @media all and (max-width: 369px) {    html[dir='ltr'] #previous {        left: -1000px;    }    html[dir='ltr'] #next {        left: -1000px;    }}
+            @media all and (max-width: 369px) {    html[dir='rtl'] #previous {        right: -1000px;    }    html[dir='rtl'] #next {        right: -1000px;    }}
+        </style></head>
+
+  <body tabindex="1">
+    <div id="outerContainer" class="sidebarOpen">
+
+      <div id="sidebarContainer">
+        <div id="toolbarSidebar">
+          <div id="toolbarSidebarLeft">
+            <div id="sidebarViewButtons" class="splitToolbarButton toggled" role="radiogroup">
+              <button id="viewThumbnail" class="toolbarButton" title="Show Thumbnails" tabindex="2" data-l10n-id="thumbs" role="radio" aria-checked="false" aria-controls="thumbnailView">
+                 <span data-l10n-id="thumbs_label">Thumbnails</span>
+              </button>
+              <button id="viewOutline" class="toolbarButton toggled" title="Show Document Outline (double-click to expand/collapse all items)" tabindex="3" data-l10n-id="document_outline" role="radio" aria-checked="true" aria-controls="outlineView">
+                 <span data-l10n-id="document_outline_label">Document Outline</span>
+              </button>
+              <button id="viewAttachments" class="toolbarButton hidden" title="Show Attachments" tabindex="4" data-l10n-id="attachments" role="radio" aria-checked="false" aria-controls="attachmentsView" disabled="disabled">
+                 <span data-l10n-id="attachments_label">Attachments</span>
+              </button>
+              <button id="viewLayers" class="toolbarButton" title="Show Layers (double-click to reset all layers to the default state)" tabindex="5" data-l10n-id="layers" role="radio" aria-checked="false" aria-controls="layersView" disabled="disabled">
+                 <span data-l10n-id="layers_label">Layers</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="toolbarSidebarRight">
+            <div id="outlineOptionsContainer" class="">
+              <div class="verticalToolbarSeparator"></div>
+
+              <button id="currentOutlineItem" class="toolbarButton" title="Find Current Outline Item" tabindex="6" data-l10n-id="current_outline_item">
+                <span data-l10n-id="current_outline_item_label">Current Outline Item</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="sidebarContent">
+          <div id="thumbnailView" class="hidden"><a href="#page=1" title="Page 1"><div class="thumbnail selected" data-page-number="1"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=2" title="Page 2"><div class="thumbnail" data-page-number="2"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=3" title="Page 3"><div class="thumbnail" data-page-number="3"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=4" title="Page 4"><div class="thumbnail" data-page-number="4"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=5" title="Page 5"><div class="thumbnail" data-page-number="5"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=6" title="Page 6"><div class="thumbnail" data-page-number="6"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=7" title="Page 7"><div class="thumbnail" data-page-number="7"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=8" title="Page 8"><div class="thumbnail" data-page-number="8"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=9" title="Page 9"><div class="thumbnail" data-page-number="9"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=10" title="Page 10"><div class="thumbnail" data-page-number="10"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=11" title="Page 11"><div class="thumbnail" data-page-number="11"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=12" title="Page 12"><div class="thumbnail" data-page-number="12"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=13" title="Page 13"><div class="thumbnail" data-page-number="13"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=14" title="Page 14"><div class="thumbnail" data-page-number="14"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=15" title="Page 15"><div class="thumbnail" data-page-number="15"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=16" title="Page 16"><div class="thumbnail" data-page-number="16"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=17" title="Page 17"><div class="thumbnail" data-page-number="17"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=18" title="Page 18"><div class="thumbnail" data-page-number="18"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=19" title="Page 19"><div class="thumbnail" data-page-number="19"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=20" title="Page 20"><div class="thumbnail" data-page-number="20"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a><a href="#page=21" title="Page 21"><div class="thumbnail" data-page-number="21"><div class="thumbnailSelectionRing" style="width: 100px; height: 57px;"></div></div></a></div>
+          <div id="outlineView" class=""><div class="treeItem"><a href="#%5B%7B%22num%22%3A1%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">L1a. Introduction</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A22%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">Slide 2</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A31%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">Slide 3</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A62%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">MEIM: Me I am!</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A113%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">Schedule</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A232%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">Focus</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A261%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">MEIM</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A292%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">To the new MSc students</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A330%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">Grade</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A348%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">L1b. Introduction</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A363%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">Learning outcomes</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A375%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">Metabolism:</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A407%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">Anabolism: Carbon source</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A447%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">Anabolism: Carbon source (2)</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A488%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">Anabolism: Electron donor</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A546%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">Anabolism: Electron acceptor</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A658%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">Catabolism:</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A732%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">Metabolic overview: energy and electron flow</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A856%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">Metabolic overview: energy and electron flow (2)</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A931%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">Slide 20</a></div><div class="treeItem"><a href="#%5B%7B%22num%22%3A937%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C405.014%2C0%5D">End</a></div></div>
+          <div id="attachmentsView" class="hidden"></div>
+          <div id="layersView" class="hidden"></div>
+        </div>
+        <div id="sidebarResizer"></div>
+      </div>  <!-- sidebarContainer -->
+
+      <div id="mainContainer">
+        <div class="findbar hidden doorHanger" id="findbar">
+          <div id="findbarInputContainer">
+            <input id="findInput" class="toolbarField" title="Find" placeholder="Find in document…" tabindex="91" data-l10n-id="find_input" aria-invalid="false">
+            <div class="splitToolbarButton">
+              <button id="findPrevious" class="toolbarButton" title="Find the previous occurrence of the phrase" tabindex="92" data-l10n-id="find_previous">
+                <span data-l10n-id="find_previous_label">Previous</span>
+              </button>
+              <div class="splitToolbarButtonSeparator"></div>
+              <button id="findNext" class="toolbarButton" title="Find the next occurrence of the phrase" tabindex="93" data-l10n-id="find_next">
+                <span data-l10n-id="find_next_label">Next</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="findbarOptionsOneContainer">
+            <input type="checkbox" id="findHighlightAll" class="toolbarField" tabindex="94">
+            <label for="findHighlightAll" class="toolbarLabel" data-l10n-id="find_highlight">Highlight All</label>
+            <input type="checkbox" id="findMatchCase" class="toolbarField" tabindex="95">
+            <label for="findMatchCase" class="toolbarLabel" data-l10n-id="find_match_case_label">Match Case</label>
+          </div>
+          <div id="findbarOptionsTwoContainer">
+            <input type="checkbox" id="findMatchDiacritics" class="toolbarField" tabindex="96">
+            <label for="findMatchDiacritics" class="toolbarLabel" data-l10n-id="find_match_diacritics_label">Match Diacritics</label>
+            <input type="checkbox" id="findEntireWord" class="toolbarField" tabindex="97">
+            <label for="findEntireWord" class="toolbarLabel" data-l10n-id="find_entire_word_label">Whole Words</label>
+          </div>
+
+          <div id="findbarMessageContainer" aria-live="polite">
+            <span id="findResultsCount" class="toolbarLabel"></span>
+            <span id="findMsg" class="toolbarLabel"></span>
+          </div>
+        </div>  <!-- findbar -->
+
+        <div class="editorParamsToolbar hidden doorHangerRight" id="editorFreeTextParamsToolbar">
+          <div class="editorParamsToolbarContainer">
+            <div class="editorParamsSetter">
+              <label for="editorFreeTextColor" class="editorParamsLabel" data-l10n-id="editor_free_text_color">Color</label>
+              <input type="color" id="editorFreeTextColor" class="editorParamsColor" tabindex="100" value="#000000">
+            </div>
+            <div class="editorParamsSetter">
+              <label for="editorFreeTextFontSize" class="editorParamsLabel" data-l10n-id="editor_free_text_size">Size</label>
+              <input type="range" id="editorFreeTextFontSize" class="editorParamsSlider" value="10" min="5" max="100" step="1" tabindex="101">
+            </div>
+          </div>
+        </div>
+
+        <div class="editorParamsToolbar hidden doorHangerRight" id="editorInkParamsToolbar">
+          <div class="editorParamsToolbarContainer">
+            <div class="editorParamsSetter">
+              <label for="editorInkColor" class="editorParamsLabel" data-l10n-id="editor_ink_color">Color</label>
+              <input type="color" id="editorInkColor" class="editorParamsColor" tabindex="102" value="#000000">
+            </div>
+            <div class="editorParamsSetter">
+              <label for="editorInkThickness" class="editorParamsLabel" data-l10n-id="editor_ink_thickness">Thickness</label>
+              <input type="range" id="editorInkThickness" class="editorParamsSlider" value="1" min="1" max="20" step="1" tabindex="103">
+            </div>
+            <div class="editorParamsSetter">
+              <label for="editorInkOpacity" class="editorParamsLabel" data-l10n-id="editor_ink_opacity">Opacity</label>
+              <input type="range" id="editorInkOpacity" class="editorParamsSlider" value="100" min="1" max="100" step="1" tabindex="104">
+            </div>
+          </div>
+        </div>
+
+        <div id="secondaryToolbar" class="secondaryToolbar hidden doorHangerRight">
+          <div id="secondaryToolbarButtonContainer">
+            <button id="secondaryPresentationMode" class="secondaryToolbarButton visibleLargeView hidden" title="Switch to Presentation Mode" tabindex="51" data-l10n-id="presentation_mode">
+              <span data-l10n-id="presentation_mode_label">Presentation Mode</span>
+            </button>
+
+            <button id="secondaryOpenFile" class="secondaryToolbarButton visibleLargeView hidden" title="Open File" tabindex="52" data-l10n-id="open_file">
+              <span data-l10n-id="open_file_label">Open</span>
+            </button>
+
+            <button id="secondaryPrint" class="secondaryToolbarButton visibleMediumView hidden" title="Print" tabindex="53" data-l10n-id="print">
+              <span data-l10n-id="print_label">Print</span>
+            </button>
+
+            <button id="secondaryDownload" class="secondaryToolbarButton visibleMediumView hidden" title="Download" tabindex="54" data-l10n-id="download">
+              <span data-l10n-id="download_label">Download</span>
+            </button>
+
+            <a href="#page=1&amp;zoom=auto,-15,405" id="secondaryViewBookmark" class="secondaryToolbarButton visibleSmallView" title="Current view (copy or open in new window)" tabindex="55" data-l10n-id="bookmark">
+              <span data-l10n-id="bookmark_label">Current View</span>
+            </a>
+
+            <div class="horizontalToolbarSeparator visibleLargeView"></div>
+
+            <button id="firstPage" class="secondaryToolbarButton" title="Go to First Page" tabindex="56" data-l10n-id="first_page">
+              <span data-l10n-id="first_page_label">Go to First Page</span>
+            </button>
+            <button id="lastPage" class="secondaryToolbarButton" title="Go to Last Page" tabindex="57" data-l10n-id="last_page">
+              <span data-l10n-id="last_page_label">Go to Last Page</span>
+            </button>
+
+            <div class="horizontalToolbarSeparator"></div>
+
+            <button id="pageRotateCw" class="secondaryToolbarButton" title="Rotate Clockwise" tabindex="58" data-l10n-id="page_rotate_cw">
+              <span data-l10n-id="page_rotate_cw_label">Rotate Clockwise</span>
+            </button>
+            <button id="pageRotateCcw" class="secondaryToolbarButton" title="Rotate Counterclockwise" tabindex="59" data-l10n-id="page_rotate_ccw">
+              <span data-l10n-id="page_rotate_ccw_label">Rotate Counterclockwise</span>
+            </button>
+
+            <div class="horizontalToolbarSeparator hidden"></div>
+
+            <div id="cursorToolButtons" class="hidden" role="radiogroup">
+              <button id="cursorSelectTool" class="secondaryToolbarButton toggled hidden" title="Enable Text Selection Tool" tabindex="60" data-l10n-id="cursor_text_select_tool" role="radio" aria-checked="true">
+                <span data-l10n-id="cursor_text_select_tool_label">Text Selection Tool</span>
+              </button>
+              <button id="cursorHandTool" class="secondaryToolbarButton hidden" title="Enable Hand Tool" tabindex="61" data-l10n-id="cursor_hand_tool" role="radio" aria-checked="false">
+                <span data-l10n-id="cursor_hand_tool_label">Hand Tool</span>
+              </button>
+            </div>
+
+            <div class="horizontalToolbarSeparator hidden"></div>
+
+            <div id="scrollModeButtons" class="hidden" role="radiogroup">
+              <button id="scrollPage" class="secondaryToolbarButton hidden" title="Use Page Scrolling" tabindex="62" data-l10n-id="scroll_page" role="radio" aria-checked="false">
+                <span data-l10n-id="scroll_page_label">Page Scrolling</span>
+              </button>
+              <button id="scrollVertical" class="secondaryToolbarButton toggled hidden" title="Use Vertical Scrolling" tabindex="63" data-l10n-id="scroll_vertical" role="radio" aria-checked="true">
+                <span data-l10n-id="scroll_vertical_label">Vertical Scrolling</span>
+              </button>
+              <button id="scrollHorizontal" class="secondaryToolbarButton hidden" title="Use Horizontal Scrolling" tabindex="64" data-l10n-id="scroll_horizontal" role="radio" aria-checked="false">
+                <span data-l10n-id="scroll_horizontal_label">Horizontal Scrolling</span>
+              </button>
+              <button id="scrollWrapped" class="secondaryToolbarButton hidden" title="Use Wrapped Scrolling" tabindex="65" data-l10n-id="scroll_wrapped" role="radio" aria-checked="false">
+                <span data-l10n-id="scroll_wrapped_label">Wrapped Scrolling</span>
+              </button>
+            </div>
+
+            <div class="horizontalToolbarSeparator hidden"></div>
+
+            <div id="spreadModeButtons" class="hidden" role="radiogroup">
+              <button id="spreadNone" class="secondaryToolbarButton toggled hidden" title="Do not join page spreads" tabindex="66" data-l10n-id="spread_none" role="radio" aria-checked="true">
+                <span data-l10n-id="spread_none_label">No Spreads</span>
+              </button>
+              <button id="spreadOdd" class="secondaryToolbarButton hidden" title="Join page spreads starting with odd-numbered pages" tabindex="67" data-l10n-id="spread_odd" role="radio" aria-checked="false">
+                <span data-l10n-id="spread_odd_label">Odd Spreads</span>
+              </button>
+              <button id="spreadEven" class="secondaryToolbarButton hidden" title="Join page spreads starting with even-numbered pages" tabindex="68" data-l10n-id="spread_even" role="radio" aria-checked="false">
+                <span data-l10n-id="spread_even_label">Even Spreads</span>
+              </button>
+            </div>
+
+            <div class="horizontalToolbarSeparator hidden"></div>
+
+            <button id="documentProperties" class="secondaryToolbarButton hidden" title="Document Properties…" tabindex="69" data-l10n-id="document_properties" aria-controls="documentPropertiesDialog">
+              <span data-l10n-id="document_properties_label">Document Properties…</span>
+            </button>
+          </div>
+        </div>  <!-- secondaryToolbar -->
+
+        <div class="toolbar">
+          <div id="toolbarContainer">
+            <div id="toolbarViewer">
+              <div id="toolbarViewerLeft">
+                <button id="sidebarToggle" class="toolbarButton toggled" title="Toggle Sidebar (document contains outline/attachments/layers)" tabindex="11" data-l10n-id="toggle_sidebar" aria-expanded="true" aria-controls="sidebarContainer">
+                  <span data-l10n-id="toggle_sidebar_label">Toggle Sidebar</span>
+                </button>
+                <div class="toolbarButtonSpacer"></div>
+                <button id="viewFind" class="toolbarButton" title="Find in Document" tabindex="12" data-l10n-id="findbar" aria-expanded="false" aria-controls="findbar">
+                  <span data-l10n-id="findbar_label">Find</span>
+                </button>
+                <div class="splitToolbarButton hiddenSmallView">
+                  <button class="toolbarButton" title="Previous Page" id="previous" tabindex="13" data-l10n-id="previous">
+                    <span data-l10n-id="previous_label">Previous</span>
+                  </button>
+                  <div class="splitToolbarButtonSeparator"></div>
+                  <button class="toolbarButton" title="Next Page" id="next" tabindex="14" data-l10n-id="next">
+                    <span data-l10n-id="next_label">Next</span>
+                  </button>
+                </div>
+                <input type="number" id="pageNumber" class="toolbarField" title="Page" value="2" size="4" min="1" tabindex="15" data-l10n-id="page" autocomplete="off" max="21">
+                <span id="numPages" class="toolbarLabel">of 21</span>
+              </div>
+              <div id="toolbarViewerRight"><div class="d2l-hidden" id="d2l_1_52_871"><button type="button" class="d2l-button d2l-viewMode-button-view-as-text vui-button" id="d2l_1_55_242"><span class="d2l-icon-custom d2l_1_49_856"></span>View as Text</button><button type="button" class="d2l-button d2l-documentToPdfViewer-downloadButton vui-button" id="d2l_1_56_899"><span class="d2l-icon-custom d2l_1_46_344"></span>Download</button></div>
+                <button id="fullscreenMode" class="toolbarButton hiddenLargeView" title="Switch to Presentation Mode" tabindex="31" data-l10n-id="presentation_mode">
+                  <span data-l10n-id="presentation_mode_label">Presentation Mode</span>
+                </button>
+                <button id="presentationMode" class="toolbarButton hiddenLargeView hidden" title="Switch to Presentation Mode" tabindex="31" data-l10n-id="presentation_mode">
+                  <span data-l10n-id="presentation_mode_label">Presentation Mode</span>
+                </button>
+
+                <button id="openFile" class="toolbarButton hiddenLargeView hidden" title="Open File" tabindex="32" data-l10n-id="open_file">
+                  <span data-l10n-id="open_file_label">Open</span>
+                </button>
+
+                <button id="print" class="toolbarButton hiddenMediumView hidden" title="Print" tabindex="33" data-l10n-id="print">
+                  <span data-l10n-id="print_label">Print</span>
+                </button>
+
+                <button id="download" class="toolbarButton hiddenMediumView hidden" title="Download" tabindex="34" data-l10n-id="download">
+                  <span data-l10n-id="download_label">Download</span>
+                </button>
+                <a href="#page=1&amp;zoom=auto,-15,405" id="viewBookmark" class="toolbarButton hiddenSmallView hidden" title="Current view (copy or open in new window)" tabindex="35" data-l10n-id="bookmark">
+                  <span data-l10n-id="bookmark_label">Current View</span>
+                </a>
+
+                <div class="verticalToolbarSeparator hiddenSmallView"></div>
+
+                <div id="editorModeButtons" class="splitToolbarButton toggled hidden" role="radiogroup">
+                  <button id="editorNone" class="toolbarButton toggled" disabled="disabled" title="Disable Annotation Editing" role="radio" aria-checked="true" tabindex="36" data-l10n-id="editor_none">
+                    <span data-l10n-id="editor_none_label">Disable Editing</span>
+                  </button>
+                  <button id="editorFreeText" class="toolbarButton" disabled="disabled" title="Add FreeText Annotation" role="radio" aria-checked="false" tabindex="37" data-l10n-id="editor_free_text">
+                    <span data-l10n-id="editor_free_text_label">FreeText Annotation</span>
+                  </button>
+                  <button id="editorInk" class="toolbarButton" disabled="disabled" title="Add Ink Annotation" role="radio" aria-checked="false" tabindex="38" data-l10n-id="editor_ink">
+                    <span data-l10n-id="editor_ink_label">Ink Annotation</span>
+                  </button>
+                </div>
+
+                <!-- Should be visible when the "editorModeButtons" are visible. -->
+                <div id="editorModeSeparator" class="verticalToolbarSeparator hidden"></div>
+
+                <button id="secondaryToolbarToggle" class="toolbarButton" title="Tools" tabindex="48" data-l10n-id="tools" aria-expanded="false" aria-controls="secondaryToolbar">
+                  <span data-l10n-id="tools_label">Tools</span>
+                </button>
+              </div>
+              <div id="toolbarViewerMiddle">
+                <div class="splitToolbarButton">
+                  <button id="zoomOut" class="toolbarButton" title="Zoom Out" tabindex="21" data-l10n-id="zoom_out">
+                    <span data-l10n-id="zoom_out_label">Zoom Out</span>
+                  </button>
+                  <div class="splitToolbarButtonSeparator"></div>
+                  <button id="zoomIn" class="toolbarButton" title="Zoom In" tabindex="22" data-l10n-id="zoom_in">
+                    <span data-l10n-id="zoom_in_label">Zoom In</span>
+                   </button>
+                </div>
+                <span id="scaleSelectContainer" class="dropdownToolbarButton">
+                  <select id="scaleSelect" title="Zoom" tabindex="23" data-l10n-id="zoom">
+                    <option id="pageAutoOption" title="" value="auto" selected="selected" data-l10n-id="page_scale_auto">Automatic Zoom</option>
+                    <option id="pageActualOption" title="" value="page-actual" data-l10n-id="page_scale_actual">Actual Size</option>
+                    <option id="pageFitOption" title="" value="page-fit" data-l10n-id="page_scale_fit">Page Fit</option>
+                    <option id="pageWidthOption" title="" value="page-width" data-l10n-id="page_scale_width">Page Width</option>
+                    <option id="customScaleOption" title="" value="custom" disabled="disabled" hidden="true"></option>
+                    <option title="" value="0.5" data-l10n-id="page_scale_percent" data-l10n-args="{ &quot;scale&quot;: 50 }">50%</option>
+                    <option title="" value="0.75" data-l10n-id="page_scale_percent" data-l10n-args="{ &quot;scale&quot;: 75 }">75%</option>
+                    <option title="" value="1" data-l10n-id="page_scale_percent" data-l10n-args="{ &quot;scale&quot;: 100 }">100%</option>
+                    <option title="" value="1.25" data-l10n-id="page_scale_percent" data-l10n-args="{ &quot;scale&quot;: 125 }">125%</option>
+                    <option title="" value="1.5" data-l10n-id="page_scale_percent" data-l10n-args="{ &quot;scale&quot;: 150 }">150%</option>
+                    <option title="" value="2" data-l10n-id="page_scale_percent" data-l10n-args="{ &quot;scale&quot;: 200 }">200%</option>
+                    <option title="" value="3" data-l10n-id="page_scale_percent" data-l10n-args="{ &quot;scale&quot;: 300 }">300%</option>
+                    <option title="" value="4" data-l10n-id="page_scale_percent" data-l10n-args="{ &quot;scale&quot;: 400 }">400%</option>
+                  </select>
+                </span>
+              </div>
+            </div>
+            <div id="loadingBar" class="hidden">
+              <div class="progress">
+                <div class="glimmer">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="viewerContainer" tabindex="0">
+          <div id="viewer" class="pdfViewer" lang="en-US"><div class="page" style="width: 930px; height: 523px;" data-page-number="1" role="region" aria-label="Page 1" data-loaded="true"><div style="width: 930px; height: 523px;" class="canvasWrapper"><canvas role="presentation" width="1016" height="576" style="width: 931px; height: 525px;"><span class="structTree"><span aria-owns="page1R_mcid0"></span><span aria-owns="page1R_mcid1"></span><span role="heading"><span aria-owns="page1R_mcid2"></span></span><span role="figure" aria-owns="page1R_mcid3"></span><span role="figure" aria-label="DNA_Helix_CPK.jpg" aria-owns="page1R_mcid4"></span><span role="figure" aria-label="Gel_electrophoresis_2.jpg" aria-owns="page1R_mcid5"></span><span role="figure" aria-label="Aspergillus-Niger1.jpg" aria-owns="page1R_mcid6"></span><span role="group"><span aria-owns="page1R_mcid7"></span></span><span role="group"><span aria-owns="page1R_mcid8"></span></span></span></canvas></div><div class="textLayer" style="width: 930px; height: 523px;"><span class="markedContent" id="undefined"></span><span class="markedContent" id="undefined"></span><span class="markedContent" id="page1R_mcid0"><span style="left: 718.26px; top: 488.663px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.07793);" role="presentation" dir="ltr">MEIM 2015,</span><span style="left: 796.683px; top: 488.663px; font-size: 13.547px; font-family: sans-serif;" role="presentation" dir="ltr"> </span><span style="left: 801.191px; top: 488.663px; font-size: 13.547px; font-family: sans-serif;" role="presentation" dir="ltr">1</span></span><span class="markedContent" id="undefined"></span><span class="markedContent" id="page1R_mcid1"><span style="left: 726.169px; top: 488.626px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.07101);" role="presentation" dir="ltr">MEIM,</span><span style="left: 767.934px; top: 488.626px; font-size: 13.547px; font-family: sans-serif;" role="presentation" dir="ltr"> </span><span style="left: 772.669px; top: 488.626px; font-size: 13.547px; font-family: sans-serif;" role="presentation" dir="ltr">1</span></span><span class="markedContent" id="page1R_mcid2"><br role="presentation"><span style="left: 51.2236px; top: 26.7057px; font-size: 29.0715px; font-family: sans-serif; transform: scaleX(1.14443);" role="presentation" dir="ltr">L1a. Introduction</span></span><span class="markedContent" id="page1R_mcid3"></span><span class="markedContent" id="page1R_mcid4"></span><span class="markedContent" id="page1R_mcid5"></span><span class="markedContent" id="page1R_mcid6"></span><span class="markedContent" id="page1R_mcid7"><br role="presentation"><span style="left: 53.0539px; top: 130.487px; font-size: 21.3099px; font-family: sans-serif; transform: scaleX(1.12919);" role="presentation" dir="ltr">Metabolic Engineering of Industrial Microorganisms</span></span><span class="markedContent" id="page1R_mcid8"><br role="presentation"><span style="left: 52.3577px; top: 179.733px; font-size: 21.3099px; font-family: sans-serif; transform: scaleX(1.09082);" role="presentation" dir="ltr">Ruud A. Weusthuis</span></span><div class="endOfContent"></div></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="2" role="region" aria-label="Page 2" data-loaded="true"><div style="width: 930px; height: 523px;" class="canvasWrapper"><canvas role="presentation" width="1016" height="576" style="width: 931px; height: 525px;"><span class="structTree"><span aria-owns="page22R_mcid0"></span><span aria-owns="page22R_mcid1"></span><span role="figure" aria-owns="page22R_mcid2"></span></span></canvas></div><div class="textLayer" style="width: 930px; height: 523px;"><span class="markedContent" id="undefined"></span><span class="markedContent" id="undefined"></span><span class="markedContent" id="page22R_mcid0"><span style="left: 718.26px; top: 488.663px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.07793);" role="presentation" dir="ltr">MEIM 2015,</span><span style="left: 796.683px; top: 488.663px; font-size: 13.547px; font-family: sans-serif;" role="presentation" dir="ltr"> </span><span style="left: 801.191px; top: 488.663px; font-size: 13.547px; font-family: sans-serif;" role="presentation" dir="ltr">2</span></span><span class="markedContent" id="undefined"></span><span class="markedContent" id="page22R_mcid1"><span style="left: 726.169px; top: 488.626px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.07101);" role="presentation" dir="ltr">MEIM,</span><span style="left: 767.934px; top: 488.626px; font-size: 13.547px; font-family: sans-serif;" role="presentation" dir="ltr"> </span><span style="left: 772.669px; top: 488.626px; font-size: 13.547px; font-family: sans-serif;" role="presentation" dir="ltr">2</span></span><span class="markedContent" id="page22R_mcid2"></span><div class="endOfContent"></div></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="3" role="region" aria-label="Page 3" data-loaded="true"><div style="width: 930px; height: 523px;" class="canvasWrapper"><canvas role="presentation" width="1016" height="576" style="width: 931px; height: 525px;"><span class="structTree"><span aria-owns="page31R_mcid0"></span><span aria-owns="page31R_mcid1"></span><span role="figure"><span aria-owns="page31R_mcid2"></span><span aria-owns="page31R_mcid3"></span></span><span role="figure"><span aria-owns="page31R_mcid4"></span><span aria-owns="page31R_mcid5"></span></span><span role="figure"><span aria-owns="page31R_mcid6"></span><span aria-owns="page31R_mcid7"></span></span><span role="figure"><span aria-owns="page31R_mcid8"></span><span aria-owns="page31R_mcid9"></span></span><span role="figure"><span aria-owns="page31R_mcid10"></span><span aria-owns="page31R_mcid11"></span></span><span role="figure"><span aria-owns="page31R_mcid12"></span><span aria-owns="page31R_mcid13"></span></span></span></canvas></div><div class="textLayer" style="width: 930px; height: 523px;"><span class="markedContent" id="undefined"></span><span class="markedContent" id="undefined"></span><span class="markedContent" id="page31R_mcid0"><span style="left: 718.26px; top: 488.663px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.07793);" role="presentation" dir="ltr">MEIM 2015,</span><span style="left: 796.683px; top: 488.663px; font-size: 13.547px; font-family: sans-serif;" role="presentation" dir="ltr"> </span><span style="left: 801.191px; top: 488.663px; font-size: 13.547px; font-family: sans-serif;" role="presentation" dir="ltr">3</span></span><span class="markedContent" id="undefined"></span><span class="markedContent" id="page31R_mcid1"><span style="left: 726.169px; top: 488.626px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.07101);" role="presentation" dir="ltr">MEIM,</span><span style="left: 767.934px; top: 488.626px; font-size: 13.547px; font-family: sans-serif;" role="presentation" dir="ltr"> </span><span style="left: 772.669px; top: 488.626px; font-size: 13.547px; font-family: sans-serif;" role="presentation" dir="ltr">3</span></span><span class="markedContent" id="page31R_mcid2"></span><span class="markedContent" id="page31R_mcid3"><br role="presentation"><span style="left: 733.565px; top: 439.747px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.04208);" role="presentation" dir="ltr">DNA</span></span><span class="markedContent" id="page31R_mcid4"></span><span class="markedContent" id="page31R_mcid5"><br role="presentation"><span style="left: 733.455px; top: 419.902px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.00357);" role="presentation" dir="ltr">RNA</span></span><span class="markedContent" id="page31R_mcid6"></span><span class="markedContent" id="page31R_mcid7"><br role="presentation"><span style="left: 452.076px; top: 403.792px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.12529);" role="presentation" dir="ltr">Metabolism: Chemicals, enzymes and reactions</span></span><span class="markedContent" id="page31R_mcid8"></span><span class="markedContent" id="page31R_mcid9"><br role="presentation"><span style="left: 692.704px; top: 370.619px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.10706);" role="presentation" dir="ltr">Regulation</span></span><span class="markedContent" id="page31R_mcid10"></span><span class="markedContent" id="page31R_mcid11"><br role="presentation"><span style="left: 645.837px; top: 338.435px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.09812);" role="presentation" dir="ltr">Cellular processes</span></span><span class="markedContent" id="page31R_mcid12"></span><span class="markedContent" id="page31R_mcid13"><br role="presentation"><span style="left: 711.194px; top: 308.046px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.08579);" role="presentation" dir="ltr">Reactor</span></span><div class="endOfContent"></div></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="4" role="region" aria-label="Page 4" data-loaded="true"><div style="width: 930px; height: 523px;" class="canvasWrapper"><canvas role="presentation" width="1016" height="576" style="width: 931px; height: 525px;"><span class="structTree"><span aria-owns="page62R_mcid0"></span><span aria-owns="page62R_mcid1"></span><span role="heading"><span aria-owns="page62R_mcid2"></span></span><span role="group"><span aria-owns="page62R_mcid3"></span><span aria-owns="page62R_mcid4"></span><span aria-owns="page62R_mcid5"></span></span><span role="group"><span aria-owns="page62R_mcid6"></span><span aria-owns="page62R_mcid7"></span></span><span role="group"><span aria-owns="page62R_mcid8"></span><span aria-owns="page62R_mcid9"></span></span><span role="group"><span aria-owns="page62R_mcid10"></span></span><span role="figure" aria-owns="page62R_mcid11"></span><span role="figure" aria-owns="page62R_mcid12"></span><span role="figure" aria-owns="page62R_mcid13"></span><span role="group"><span aria-owns="page62R_mcid14"></span><span aria-owns="page62R_mcid15"></span></span><span role="group"><span aria-owns="page62R_mcid16"></span></span><span role="group"><span aria-owns="page62R_mcid17"></span></span><span role="group"><span aria-owns="page62R_mcid18"></span></span><span role="group"><span aria-owns="page62R_mcid19"></span></span><span role="figure" aria-owns="page62R_mcid20"></span><span role="figure" aria-owns="page62R_mcid21"></span><span role="group"><span aria-owns="page62R_mcid22"></span><span aria-owns="page62R_mcid23"></span></span><span role="group"><span aria-owns="page62R_mcid24"></span></span></span></canvas></div><div class="textLayer" style="width: 930px; height: 523px;"><span class="markedContent" id="undefined"></span><span class="markedContent" id="undefined"></span><span class="markedContent" id="page62R_mcid0"><span style="left: 718.26px; top: 488.663px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.07793);" role="presentation" dir="ltr">MEIM 2015,</span><span style="left: 796.683px; top: 488.663px; font-size: 13.547px; font-family: sans-serif;" role="presentation" dir="ltr"> </span><span style="left: 801.191px; top: 488.663px; font-size: 13.547px; font-family: sans-serif;" role="presentation" dir="ltr">4</span></span><span class="markedContent" id="undefined"></span><span class="markedContent" id="page62R_mcid1"><span style="left: 726.169px; top: 488.626px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.07101);" role="presentation" dir="ltr">MEIM,</span><span style="left: 767.934px; top: 488.626px; font-size: 13.547px; font-family: sans-serif;" role="presentation" dir="ltr"> </span><span style="left: 772.669px; top: 488.626px; font-size: 13.547px; font-family: sans-serif;" role="presentation" dir="ltr">4</span></span><span class="markedContent" id="page62R_mcid2"><br role="presentation"><span style="left: 51.8462px; top: 26.7057px; font-size: 29.0715px; font-family: sans-serif; transform: scaleX(1.09541);" role="presentation" dir="ltr">MEIM: Me I am!</span></span><span class="markedContent" id="page62R_mcid3"><br role="presentation"><span style="left: 765.933px; top: 326.975px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.09263);" role="presentation" dir="ltr">Maria Suarez Diez</span></span><span class="markedContent" id="page62R_mcid4"><br role="presentation"><span style="left: 781.126px; top: 344.404px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.11228);" role="presentation" dir="ltr">Systems and</span></span><span class="markedContent" id="page62R_mcid5"><br role="presentation"><span style="left: 767.873px; top: 361.832px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.13608);" role="presentation" dir="ltr">Synthetic Biology</span></span><span class="markedContent" id="page62R_mcid6"><br role="presentation"><span style="left: 613.617px; top: 326.023px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.12549);" role="presentation" dir="ltr">Dirk Martens</span></span><span class="markedContent" id="page62R_mcid7"><br role="presentation"><span style="left: 577.662px; top: 343.452px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.1083);" role="presentation" dir="ltr">Bioprocess Engineering</span></span><span class="markedContent" id="page62R_mcid8"><br role="presentation"><span style="left: 263.036px; top: 326.975px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.09476);" role="presentation" dir="ltr">Ruud Weusthuis</span></span><span class="markedContent" id="page62R_mcid9"><br role="presentation"><span style="left: 237.992px; top: 344.404px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.1083);" role="presentation" dir="ltr">Bioprocess Engineering</span></span><span class="markedContent" id="page62R_mcid10"><br role="presentation"><span style="left: 52.0283px; top: 96.1391px; font-size: 27.1315px; font-family: sans-serif; transform: scaleX(1.11748);" role="presentation" dir="ltr">Welcome!</span></span><span class="markedContent" id="page62R_mcid11"></span><span class="markedContent" id="page62R_mcid12"></span><span class="markedContent" id="page62R_mcid13"></span><span class="markedContent" id="page62R_mcid14"><br role="presentation"><span style="left: 87.1423px; top: 325.656px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.07896);" role="presentation" dir="ltr">Nico Claassens</span></span><span class="markedContent" id="page62R_mcid15"><br role="presentation"><span style="left: 95.2333px; top: 343.085px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.12471);" role="presentation" dir="ltr">Microbiology</span></span><span class="markedContent" id="page62R_mcid16"><br role="presentation"><span style="left: 59.1687px; top: 387.681px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.12403);" role="presentation" dir="ltr">Thermodynamics and</span><br role="presentation"><span style="left: 59.1687px; top: 405.109px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.14353);" role="presentation" dir="ltr">kinetics, pathways,</span><br role="presentation"><span style="left: 59.1687px; top: 422.538px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.14548);" role="presentation" dir="ltr">realising metabolic</span><br role="presentation"><span style="left: 59.1687px; top: 439.966px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.15371);" role="presentation" dir="ltr">networks in industrial</span><br role="presentation"><span style="left: 59.1687px; top: 457.395px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.11684);" role="presentation" dir="ltr">hosts</span></span><span class="markedContent" id="page62R_mcid17"><br role="presentation"><span style="left: 234.075px; top: 387.681px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.14579);" role="presentation" dir="ltr">Introduction, cofactors,</span><br role="presentation"><span style="left: 234.075px; top: 405.109px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.14126);" role="presentation" dir="ltr">energetics, product</span><br role="presentation"><span style="left: 234.075px; top: 422.538px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.16245);" role="presentation" dir="ltr">formation</span></span><span class="markedContent" id="page62R_mcid18"><br role="presentation"><span style="left: 589.964px; top: 388.926px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.1362);" role="presentation" dir="ltr">Metabolic modeling</span></span><span class="markedContent" id="page62R_mcid19"><span style="left: 722.047px; top: 388.926px; font-size: 13.547px; font-family: sans-serif;" role="presentation" dir="ltr"> </span><span style="left: 783.982px; top: 389.403px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.10123);" role="presentation" dir="ltr">Genome scale</span><br role="presentation"><span style="left: 771.936px; top: 406.83px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.14);" role="presentation" dir="ltr">metabolic models</span></span><span class="markedContent" id="page62R_mcid20"></span><span class="markedContent" id="page62R_mcid21"></span><span class="markedContent" id="page62R_mcid22"><br role="presentation"><span style="left: 436.074px; top: 326.975px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.07528);" role="presentation" dir="ltr">Jenny Bakker</span></span><span class="markedContent" id="page62R_mcid23"><br role="presentation"><span style="left: 400.962px; top: 344.404px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.1083);" role="presentation" dir="ltr">Bioprocess Engineering</span></span><span class="markedContent" id="page62R_mcid24"><br role="presentation"><span style="left: 400.339px; top: 387.681px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.1364);" role="presentation" dir="ltr">Designing networks for</span><br role="presentation"><span style="left: 400.339px; top: 405.109px; font-size: 13.547px; font-family: sans-serif; transform: scaleX(1.15652);" role="presentation" dir="ltr">product formation</span></span><div class="endOfContent"></div></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="5" role="region" aria-label="Page 5"><div class="loadingIcon notVisible" role="img" aria-label="Loading…"></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="6" role="region" aria-label="Page 6"><div class="loadingIcon notVisible" role="img" aria-label="Loading…"></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="7" role="region" aria-label="Page 7"><div class="loadingIcon notVisible" role="img" aria-label="Loading…"></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="8" role="region" aria-label="Page 8"><div class="loadingIcon notVisible" role="img" aria-label="Loading…"></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="9" role="region" aria-label="Page 9"><div class="loadingIcon notVisible" role="img" aria-label="Loading…"></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="10" role="region" aria-label="Page 10"><div class="loadingIcon notVisible" role="img" aria-label="Loading…"></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="11" role="region" aria-label="Page 11"><div class="loadingIcon notVisible" role="img" aria-label="Loading…"></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="12" role="region" aria-label="Page 12"><div class="loadingIcon notVisible" role="img" aria-label="Loading…"></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="13" role="region" aria-label="Page 13"><div class="loadingIcon notVisible" role="img" aria-label="Loading…"></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="14" role="region" aria-label="Page 14"><div class="loadingIcon notVisible" role="img" aria-label="Loading…"></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="15" role="region" aria-label="Page 15"><div class="loadingIcon notVisible" role="img" aria-label="Loading…"></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="16" role="region" aria-label="Page 16"><div class="loadingIcon notVisible" role="img" aria-label="Loading…"></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="17" role="region" aria-label="Page 17"><div class="loadingIcon notVisible" role="img" aria-label="Loading…"></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="18" role="region" aria-label="Page 18"><div class="loadingIcon notVisible" role="img" aria-label="Loading…"></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="19" role="region" aria-label="Page 19"><div class="loadingIcon notVisible" role="img" aria-label="Loading…"></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="20" role="region" aria-label="Page 20"><div class="loadingIcon notVisible" role="img" aria-label="Loading…"></div></div><div class="page" style="width: 930px; height: 523px;" data-page-number="21" role="region" aria-label="Page 21"><div class="loadingIcon notVisible" role="img" aria-label="Loading…"></div></div></div>
+        </div>
+
+        <div id="errorWrapper" hidden="true">
+          <div id="errorMessageLeft">
+            <span id="errorMessage"></span>
+            <button id="errorShowMore" data-l10n-id="error_more_info">More Information</button>
+            <button id="errorShowLess" data-l10n-id="error_less_info" hidden="true">Less Information</button>
+          </div>
+          <div id="errorMessageRight">
+            <button id="errorClose" data-l10n-id="error_close">Close</button>
+          </div>
+          <div id="errorSpacer"></div>
+          <textarea id="errorMoreInfo" hidden="true" readonly="readonly"></textarea>
+        </div>
+      </div> <!-- mainContainer -->
+
+      <div id="dialogContainer">
+        <dialog id="passwordDialog">
+          <div class="row">
+            <label for="password" id="passwordText" data-l10n-id="password_label">Enter the password to open this PDF file.</label>
+          </div>
+          <div class="row">
+            <input type="password" id="password" class="toolbarField">
+          </div>
+          <div class="buttonRow">
+            <button id="passwordCancel" class="dialogButton"><span data-l10n-id="password_cancel">Cancel</span></button>
+            <button id="passwordSubmit" class="dialogButton"><span data-l10n-id="password_ok">OK</span></button>
+          </div>
+        </dialog>
+        <dialog id="documentPropertiesDialog">
+          <div class="row">
+            <span id="fileNameLabel" data-l10n-id="document_properties_file_name">File name:</span>
+            <p id="fileNameField" aria-labelledby="fileNameLabel">-</p>
+          </div>
+          <div class="row">
+            <span id="fileSizeLabel" data-l10n-id="document_properties_file_size">File size:</span>
+            <p id="fileSizeField" aria-labelledby="fileSizeLabel">-</p>
+          </div>
+          <div class="separator"></div>
+          <div class="row">
+            <span id="titleLabel" data-l10n-id="document_properties_title">Title:</span>
+            <p id="titleField" aria-labelledby="titleLabel">-</p>
+          </div>
+          <div class="row">
+            <span id="authorLabel" data-l10n-id="document_properties_author">Author:</span>
+            <p id="authorField" aria-labelledby="authorLabel">-</p>
+          </div>
+          <div class="row">
+            <span id="subjectLabel" data-l10n-id="document_properties_subject">Subject:</span>
+            <p id="subjectField" aria-labelledby="subjectLabel">-</p>
+          </div>
+          <div class="row">
+            <span id="keywordsLabel" data-l10n-id="document_properties_keywords">Keywords:</span>
+            <p id="keywordsField" aria-labelledby="keywordsLabel">-</p>
+          </div>
+          <div class="row">
+            <span id="creationDateLabel" data-l10n-id="document_properties_creation_date">Creation Date:</span>
+            <p id="creationDateField" aria-labelledby="creationDateLabel">-</p>
+          </div>
+          <div class="row">
+            <span id="modificationDateLabel" data-l10n-id="document_properties_modification_date">Modification Date:</span>
+            <p id="modificationDateField" aria-labelledby="modificationDateLabel">-</p>
+          </div>
+          <div class="row">
+            <span id="creatorLabel" data-l10n-id="document_properties_creator">Creator:</span>
+            <p id="creatorField" aria-labelledby="creatorLabel">-</p>
+          </div>
+          <div class="separator"></div>
+          <div class="row">
+            <span id="producerLabel" data-l10n-id="document_properties_producer">PDF Producer:</span>
+            <p id="producerField" aria-labelledby="producerLabel">-</p>
+          </div>
+          <div class="row">
+            <span id="versionLabel" data-l10n-id="document_properties_version">PDF Version:</span>
+            <p id="versionField" aria-labelledby="versionLabel">-</p>
+          </div>
+          <div class="row">
+            <span id="pageCountLabel" data-l10n-id="document_properties_page_count">Page Count:</span>
+            <p id="pageCountField" aria-labelledby="pageCountLabel">-</p>
+          </div>
+          <div class="row">
+            <span id="pageSizeLabel" data-l10n-id="document_properties_page_size">Page Size:</span>
+            <p id="pageSizeField" aria-labelledby="pageSizeLabel">-</p>
+          </div>
+          <div class="separator"></div>
+          <div class="row">
+            <span id="linearizedLabel" data-l10n-id="document_properties_linearized">Fast Web View:</span>
+            <p id="linearizedField" aria-labelledby="linearizedLabel">-</p>
+          </div>
+          <div class="buttonRow">
+            <button id="documentPropertiesClose" class="dialogButton"><span data-l10n-id="document_properties_close">Close</span></button>
+          </div>
+        </dialog>
+        <dialog id="printServiceDialog" style="min-width: 200px;">
+          <div class="row">
+            <span data-l10n-id="print_progress_message">Preparing document for printing…</span>
+          </div>
+          <div class="row">
+            <progress value="0" max="100"></progress>
+            <span data-l10n-id="print_progress_percent" data-l10n-args="{ &quot;progress&quot;: 0 }" class="relative-progress">0%</span>
+          </div>
+          <div class="buttonRow">
+            <button id="printCancel" class="dialogButton"><span data-l10n-id="print_progress_close">Cancel</span></button>
+          </div>
+        </dialog>
+      </div>  <!-- dialogContainer -->
+
+    </div> <!-- outerContainer -->
+    <div id="printContainer"></div>
+
+    <input type="file" id="fileInput" class="hidden">
+  
+
+</body></html>
