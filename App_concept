@@ -26,7 +26,7 @@ I will provide HTML samples of:
 Use those samples to implement accurate DOM parsing logic.
 
 The home course site is at https://brightspace.wur.nl/d2l/home/329328
-From here the extension has to move to https://brightspace.wur.nl/d2l/le/content/329328/Home, here it can go to all the sub websites. 
+From here the extension has to move to https://brightspace.wur.nl/d2l/le/content/329328/Home, here it can go to Table of Contents and have all the sub websites. 
 An file side looks like  https://brightspace.wur.nl/d2l/le/content/329328/viewContent/1611221/View
  The code of the sites is provided in the corresponding files in the repo
 ---
