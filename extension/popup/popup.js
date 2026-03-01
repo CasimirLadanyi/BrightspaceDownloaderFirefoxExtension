@@ -35,6 +35,10 @@ const elFileTypes      = document.getElementById("fileTypes");
 const btnSaveSettings  = document.getElementById("btnSaveSettings");
 const btnResetSettings = document.getElementById("btnResetSettings");
 
+const elLogContainer   = document.getElementById("logContainer");
+const btnClearLogs     = document.getElementById("btnClearLogs");
+const btnRefreshLogs   = document.getElementById("btnRefreshLogs");
+
 /* ------------------------------------------------------------------ */
 /*  State                                                              */
 /* ------------------------------------------------------------------ */
@@ -160,7 +164,8 @@ function buildTreeDOM(nodes) {
     itemDiv.className = "tree-item";
 
     const hasChildren = node.children && node.children.length > 0;
-    const isFile = node.type === "file" && node.downloadUrl;
+    const isFile = node.type === "file";
+    const hasDownloadUrl = isFile && !!node.downloadUrl;
 
     // Toggle button
     const toggle = document.createElement("button");
@@ -175,6 +180,7 @@ function buildTreeDOM(nodes) {
     cb.className = "tree-checkbox";
     cb.checked = false;
     cb.dataset.downloadUrl = node.downloadUrl || "";
+    cb.dataset.url = node.url || "";
     cb.dataset.name = node.name || "";
     cb.dataset.fileName = node.fileName || "";
     cb.dataset.isFile = isFile ? "true" : "false";
@@ -185,19 +191,22 @@ function buildTreeDOM(nodes) {
     icon.className = "tree-icon";
     if (hasChildren) {
       icon.textContent = "📁";
-    } else if (isFile) {
+    } else if (hasDownloadUrl) {
       icon.textContent = "📄";
+    } else if (isFile) {
+      icon.textContent = "📎";
     } else if (node.error) {
       icon.textContent = "⚠️";
     } else {
-      icon.textContent = "📄";
+      icon.textContent = "🔗";
     }
     itemDiv.appendChild(icon);
 
     // Label
     const label = document.createElement("span");
     label.className = "tree-label";
-    if (isFile) label.classList.add("file-label");
+    if (hasDownloadUrl) label.classList.add("file-label");
+    if (!hasDownloadUrl && isFile) label.classList.add("unresolved-label");
     if (node.error) label.classList.add("error-label");
     label.textContent = node.name || "Untitled";
     if (node.error) label.title = node.error;
@@ -250,11 +259,12 @@ btnDeselectAll.addEventListener("click", () => {
 btnDownload.addEventListener("click", async () => {
   const files = [];
   elTreeContainer.querySelectorAll('.tree-checkbox[data-is-file="true"]').forEach(cb => {
-    if (cb.checked && cb.dataset.downloadUrl) {
+    const downloadUrl = cb.dataset.downloadUrl || cb.dataset.url;
+    if (cb.checked && downloadUrl) {
       files.push({
         name: cb.dataset.name,
         fileName: cb.dataset.fileName || undefined,
-        downloadUrl: cb.dataset.downloadUrl
+        downloadUrl: downloadUrl
       });
     }
   });
@@ -319,6 +329,49 @@ btnResetSettings.addEventListener("click", async () => {
   const defaults = await browser.runtime.sendMessage({ type: "getSettings" });
   elFileTypes.value = (defaults.fileTypes || []).join(",");
 });
+
+/* ------------------------------------------------------------------ */
+/*  Logs                                                               */
+/* ------------------------------------------------------------------ */
+
+async function loadLogs() {
+  try {
+    const response = await browser.runtime.sendMessage({ type: "getLogs" });
+    if (response && response.log) {
+      renderLogs(response.log);
+    }
+  } catch {
+    // ignore
+  }
+}
+
+function renderLogs(logEntries) {
+  if (!elLogContainer) return;
+  if (logEntries.length === 0) {
+    elLogContainer.textContent = "No log entries yet.";
+    return;
+  }
+  elLogContainer.textContent = logEntries.join("\n");
+  elLogContainer.scrollTop = elLogContainer.scrollHeight;
+}
+
+// Refresh logs whenever the Logs tab is opened
+document.querySelectorAll(".tab").forEach(tab => {
+  if (tab.dataset.tab === "logs") {
+    tab.addEventListener("click", loadLogs);
+  }
+});
+
+if (btnClearLogs) {
+  btnClearLogs.addEventListener("click", async () => {
+    await browser.runtime.sendMessage({ type: "clearLogs" });
+    renderLogs([]);
+  });
+}
+
+if (btnRefreshLogs) {
+  btnRefreshLogs.addEventListener("click", loadLogs);
+}
 
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                            */
