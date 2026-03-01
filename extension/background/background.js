@@ -57,7 +57,7 @@ function isSameCoursePage(url, courseBaseUrl) {
   try {
     const u = new URL(url);
     const base = new URL(courseBaseUrl);
-    return u.origin === base.origin && u.pathname.startsWith(base.pathname.split("/Home")[0]);
+    return u.origin === base.origin && u.pathname.toLowerCase().startsWith(base.pathname.toLowerCase().split("/home")[0]);
   } catch {
     return false;
   }
@@ -144,7 +144,7 @@ function parseTocPage(doc, origin, courseId) {
       const fullUrl = href.startsWith("http") ? href : `${origin}${href}`;
 
       // Determine if this looks like a downloadable file from the title hint
-      const isFile = /–\s*(PDF|PowerPoint|Word|Excel|File)/i.test(title);
+      const isFile = /[–\-]\s*(PDF|PowerPoint|Word|Excel|File)/i.test(title);
 
       const topicNode = {
         name: name,

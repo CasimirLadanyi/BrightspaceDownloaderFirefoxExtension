@@ -173,7 +173,7 @@ function buildTreeDOM(nodes) {
     const cb = document.createElement("input");
     cb.type = "checkbox";
     cb.className = "tree-checkbox";
-    cb.checked = isFile; // auto-select downloadable files
+    cb.checked = false;
     cb.dataset.downloadUrl = node.downloadUrl || "";
     cb.dataset.name = node.name || "";
     cb.dataset.fileName = node.fileName || "";
@@ -311,11 +311,13 @@ btnSaveSettings.addEventListener("click", async () => {
   setTimeout(() => { btnSaveSettings.textContent = "Save Settings"; }, 1500);
 });
 
-btnResetSettings.addEventListener("click", () => {
+btnResetSettings.addEventListener("click", async () => {
   elRequestDelay.value = 500;
   elDownloadDelay.value = 300;
   elMaxDepth.value = 10;
-  elFileTypes.value = ".pdf,.pptx,.ppt,.docx,.doc,.xlsx,.xls,.zip,.rar,.7z,.txt,.csv,.py,.r,.m,.ipynb,.jpg,.jpeg,.png,.gif,.mp4,.mp3";
+  // Reload the default file types from the background script
+  const defaults = await browser.runtime.sendMessage({ type: "getSettings" });
+  elFileTypes.value = (defaults.fileTypes || []).join(",");
 });
 
 /* ------------------------------------------------------------------ */
